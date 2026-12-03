@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Protect steering and hooks",
+      "description": "Block agent writes to .kiro/steering and .kiro/hooks so project guidance cannot be rewritten to silence a failing check.",
+      "trigger": "PreToolUse",
+      "matcher": "^(fs_write|fs_append|str_replace|delete_file)$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/guard-kiro-files.mjs"
+      },
+      "timeout": 15
+    }
+  ]
+}

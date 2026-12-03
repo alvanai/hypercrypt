@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Project context on session start",
+      "description": "Print the project version, runtime, git state, and the active spec when a Kiro session starts.",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "node scripts/session-context.mjs"
+      },
+      "timeout": 30
+    }
+  ]
+}

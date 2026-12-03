@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Production build on agent stop",
+      "description": "Run a full production build when the agent finishes a turn so type or bundling regressions surface immediately.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "npm run build"
+      },
+      "timeout": 240
+    }
+  ]
+}

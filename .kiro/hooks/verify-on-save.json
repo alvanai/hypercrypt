@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify TypeScript saves",
+      "description": "Type-check the project and run the full Vitest suite whenever the agent saves a TypeScript or TSX file.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npm run verify"
+      },
+      "timeout": 180
+    }
+  ]
+}
