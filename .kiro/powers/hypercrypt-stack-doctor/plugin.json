@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hypercrypt-stack-doctor",
+  "version": "1.0.0",
+  "description": "Validate HyperCrypt stacks, diagnose HyperTalk scripts, and keep the haunted 1-bit card deck healthy.",
+  "author": {
+    "name": "Allan (alvanai)",
+    "url": "https://github.com/alvanai"
+  },
+  "keywords": [
+    "hypercrypt",
+    "hypertalk",
+    "hypercard",
+    "stack",
+    "validator",
+    "haunted",
+    "pixel-art"
+  ],
+  "homepage": "https://alvanai.github.io/hypercrypt/",
+  "repository": "https://github.com/alvanai/hypercrypt",
+  "license": "MIT"
+}

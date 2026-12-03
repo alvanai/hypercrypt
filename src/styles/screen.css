@@ -1,0 +1,328 @@
+.screen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--screen-bg);
+  color: var(--screen-fg);
+  font-family: var(--font-mono);
+}
+
+.screen,
+.bg-swatch,
+.card-thumb {
+  --pattern: color-mix(in srgb, var(--screen-fg) 20%, transparent);
+}
+
+.screen--midnight {
+  --screen-bg: #0b0a09;
+  --screen-fg: #ece6d4;
+}
+
+.screen--bone {
+  --screen-bg: #ece6d4;
+  --screen-fg: #0b0a09;
+}
+
+/* ---------- one-bit backgrounds ---------- */
+
+[data-background='dots'] {
+  background-image: radial-gradient(var(--pattern) 1px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+[data-background='grid'] {
+  background-image:
+    linear-gradient(var(--pattern) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pattern) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+[data-background='brick'] {
+  background-image:
+    linear-gradient(var(--pattern) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pattern) 1px, transparent 1px);
+  background-size: 32px 16px;
+}
+
+[data-background='checker'] {
+  background-image: conic-gradient(
+    var(--pattern) 25%,
+    transparent 0 50%,
+    var(--pattern) 0 75%,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+
+[data-background='waves'] {
+  background-image: repeating-radial-gradient(
+    circle at 50% -40%,
+    transparent 0 12px,
+    var(--pattern) 12px 13px,
+    transparent 13px 24px
+  );
+}
+
+[data-background='noise'] {
+  background-image: repeating-conic-gradient(
+    color-mix(in srgb, var(--screen-fg) 13%, transparent) 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 3px 3px;
+}
+
+[data-background='stars'] {
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, var(--screen-fg) 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 62%, var(--pattern) 50%, transparent 51%),
+    radial-gradient(2px 2px at 45% 84%, var(--screen-fg) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 16%, var(--pattern) 50%, transparent 51%),
+    radial-gradient(1px 1px at 12% 76%, var(--pattern) 50%, transparent 51%);
+  background-size: 140px 110px;
+}
+
+[data-background='spider'] {
+  background-image:
+    repeating-conic-gradient(from 0deg at 50% 0%, transparent 0 14deg, var(--pattern) 14deg 14.8deg),
+    repeating-radial-gradient(circle at 50% 0%, transparent 0 22px, var(--pattern) 22px 22.8px);
+}
+
+/* ---------- parts ---------- */
+
+.part {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--screen-fg);
+}
+
+.part--interactive {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.part--interactive:active {
+  cursor: grabbing;
+}
+
+.part--locked {
+  cursor: default;
+}
+
+.part--scripted {
+  cursor: pointer;
+}
+
+.part--ghosted {
+  opacity: 0.28;
+  outline: 1px dashed var(--accent);
+  outline-offset: 2px;
+}
+
+.part--selected {
+  z-index: 50 !important;
+  overflow: visible;
+  outline: 2px dashed var(--accent);
+  outline-offset: 3px;
+}
+
+.part--invert {
+  background: var(--screen-fg);
+  color: var(--screen-bg);
+}
+
+.part.border-single {
+  border: 2px solid currentColor;
+}
+
+.part.border-double {
+  border: 1px solid currentColor;
+  box-shadow:
+    inset 0 0 0 2px var(--screen-bg),
+    inset 0 0 0 3px currentColor;
+}
+
+.part--button {
+  align-items: stretch;
+}
+
+.part--field {
+  align-items: stretch;
+}
+
+.part--text {
+  align-items: flex-start;
+}
+
+.part--rect {
+  align-items: stretch;
+}
+
+.part--art {
+  align-items: center;
+  justify-content: center;
+}
+
+.part-button-el,
+.part-button-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 2px 6px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+}
+
+.part-button-el {
+  cursor: pointer;
+}
+
+.part-button-el:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -5px;
+}
+
+.part-field-input {
+  width: 100%;
+  height: 100%;
+  padding: 4px 6px;
+  overflow: hidden;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  caret-color: var(--accent);
+}
+
+.part-field-input::placeholder {
+  color: color-mix(in srgb, var(--screen-fg) 38%, transparent);
+}
+
+.part-field-textarea {
+  resize: none;
+}
+
+.part-field-text,
+.part-text-el,
+.part-rect-label {
+  display: block;
+  width: 100%;
+  padding: 2px 4px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.part-text-el {
+  padding: 0;
+}
+
+.part-field-text.is-empty {
+  color: color-mix(in srgb, var(--screen-fg) 32%, transparent);
+}
+
+.part-rect-label {
+  padding: 6px 8px;
+}
+
+.part-art-wrap {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+}
+
+.part-art-wrap .pixel-art {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- editor selection chrome ---------- */
+
+.part-tag {
+  position: absolute;
+  top: -20px;
+  left: -3px;
+  z-index: 6;
+  padding: 3px 5px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.resize-handle {
+  position: absolute;
+  z-index: 7;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--screen-bg);
+  background: var(--accent);
+}
+
+.resize-nw {
+  top: -5px;
+  left: -5px;
+  cursor: nwse-resize;
+}
+
+.resize-n {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: ns-resize;
+}
+
+.resize-ne {
+  top: -5px;
+  right: -5px;
+  cursor: nesw-resize;
+}
+
+.resize-e {
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  cursor: ew-resize;
+}
+
+.resize-se {
+  right: -5px;
+  bottom: -5px;
+  cursor: nwse-resize;
+}
+
+.resize-s {
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: ns-resize;
+}
+
+.resize-sw {
+  bottom: -5px;
+  left: -5px;
+  cursor: nesw-resize;
+}
+
+.resize-w {
+  top: 50%;
+  left: -5px;
+  transform: translateY(-50%);
+  cursor: ew-resize;
+}
