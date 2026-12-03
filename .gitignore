@@ -19,6 +19,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Submission deliverables (keep the docs, not the raw video)
+submission/*.mp4
+
 # OS noise
 .DS_Store
 Thumbs.db
