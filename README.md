@@ -153,6 +153,8 @@ pass implements the additive `stack-health` feature (health report, tests, edito
 spec, steering, hooks, and agent above. The submission write-up distinguishes the two passes; no
 claim is made that Kiro wrote code it did not write.
 
+The health check (checkStack in src/lib/health.ts) reports structural errors, script parse errors, dead `go` targets, and quiet warnings. Run it from STACK > HEALTH > RUN CHECK in the editor, or run `npm run validate:stacks` to check the bundled samples. The editor panel was code-complete and covered by unit tests; it has not yet had a manual browser pass at 1440px and 390px.
+
 ## Verification
 
 ```bash

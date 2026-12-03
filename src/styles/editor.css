@@ -955,3 +955,79 @@
     min-height: 520px;
   }
 }
+
+.health-report {
+  margin-top: 10px;
+}
+.health-summary {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+.health-summary.is-good {
+  color: var(--ok);
+}
+.health-summary.is-bad {
+  color: var(--danger);
+}
+.health-empty {
+  margin: 0;
+  color: var(--fg-dim);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.health-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.health-list li + li {
+  border-top: 1px solid var(--line);
+}
+.health-issue {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--fg-dim);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+.health-issue:hover:not(:disabled) {
+  background: var(--bg-sunken);
+}
+.health-issue:disabled {
+  color: var(--fg-dim);
+  cursor: default;
+}
+.health-issue.is-error {
+  color: var(--fg);
+}
+.health-severity {
+  flex: none;
+  min-width: 34px;
+  font-family: var(--font-display);
+  font-size: 8px;
+  letter-spacing: 0.07em;
+  line-height: 1.9;
+  color: var(--fg-dim);
+}
+.health-issue.is-error .health-severity {
+  color: var(--danger);
+}
+.health-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.health-context {
+  display: block;
+  color: var(--fg-faint);
+  font-size: 10px;
+}

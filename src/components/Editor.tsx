@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointer
 import type { Card, Part, PartStyle, PartType, Stack } from '../types'
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from '../types'
 import { BACKGROUNDS } from '../lib/backgrounds'
+import { checkStack, type HealthIssue, type HealthReport } from '../lib/health'
 import { clamp, cloneStack, createCard, createPart, uid } from '../lib/model'
 import { describeScript } from '../lib/script'
 import { downloadStack, removeStack, saveStack } from '../lib/storage'
@@ -96,6 +97,7 @@ export function Editor({ initialStack, onExit, notify }: EditorProps) {
   const [helpOpen, setHelpOpen] = useState(false)
   const [confirmState, setConfirmState] = useState<ConfirmState | null>(null)
   const [dragging, setDragging] = useState(false)
+  const [health, setHealth] = useState<HealthReport | null>(null)
 
   const stageRef = useRef<HTMLDivElement>(null)
   const scale = useFitScale(stageRef, CANVAS_WIDTH, CANVAS_HEIGHT, 2.2, 0.9)
@@ -530,6 +532,16 @@ export function Editor({ initialStack, onExit, notify }: EditorProps) {
     notify('Stack exported as JSON.', 'success')
   }
 
+  const runHealthCheck = () => {
+    setHealth(checkStack(stackRef.current))
+  }
+
+  const focusHealthIssue = (issue: HealthIssue) => {
+    if (!issue.cardId) return
+    setSelectedCardId(issue.cardId)
+    setSelectedPartId(issue.partId ?? null)
+    setTab(issue.partId ? 'part' : 'card')
+  }
   const deleteStack = () => {
     setConfirmState({
       title: 'DELETE THIS STACK?',
@@ -1263,6 +1275,47 @@ export function Editor({ initialStack, onExit, notify }: EditorProps) {
                   </div>
                 </section>
 
+                <section className="prop-group health-group">
+                  <h3>HEALTH</h3>
+                  <p className="prop-hint">Check structure, scripts, and navigation before you share.</p>
+                  <button type="button" className="btn btn--small btn--wide" onClick={runHealthCheck}>
+                    RUN CHECK
+                  </button>
+                  {health ? (
+                    <div className="health-report">
+                      <p className={`health-summary ${health.errors > 0 ? 'is-bad' : 'is-good'}`} role="status">
+                        {health.errors} errors · {health.warnings} warnings
+                      </p>
+                      {health.issues.length === 0 ? (
+                        <p className="health-empty">No issues found. This haunting is ready.</p>
+                      ) : (
+                        <ul className="health-list">
+                          {health.issues.map((issue, index) => (
+                            <li key={`-${index}`}>
+                              <button
+                                type="button"
+                                className={`health-issue is-${issue.severity}`}
+                                onClick={() => focusHealthIssue(issue)}
+                                disabled={!issue.cardId}
+                              >
+                                <span className="health-severity">{issue.severity === 'error' ? 'ERR' : 'WARN'}</span>
+                                <span className="health-text">
+                                  {issue.message}
+                                  {issue.cardName ? (
+                                    <span className="health-context">
+                                      {issue.cardName}
+                                      {issue.partName ? ` › ${issue.partName}` : ''}
+                                    </span>
+                                  ) : null}
+                                </span>
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ) : null}
+                </section>
                 <section className="prop-group prop-group--danger">
                   <h3>DANGER</h3>
                   <button type="button" className="btn btn--small btn--danger btn--wide" onClick={deleteStack}>

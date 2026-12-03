@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "lint": "oxlint src",
     "verify": "tsc -b && vitest run",
+    "validate:stacks": "vitest run src/data/samples.test.ts",
     "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
